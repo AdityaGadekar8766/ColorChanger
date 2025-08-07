@@ -2,75 +2,83 @@ package com.example.colorchange;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
-import android.view.View;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.example.colorchange.R;
 
 public class MainActivity extends AppCompatActivity {
 
-    private SeekBar redSeekBar, greenSeekBar, blueSeekBar;
-    private TextView redValueText, greenValueText, blueValueText;
-    private View colorDisplay;
+    private LinearLayout backgroundlayout;
+    private SeekBar seekbarred;
 
+    private SeekBar seekbargreen;
+
+    private SeekBar seekbarblue;
+
+    private TextView textred;
+
+    private TextView textgreen;
+    private TextView textblue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        initViews();
-        initListners();
 
-    }
+        backgroundlayout = findViewById(R.id.backgroundlayout);
+        seekbarred = findViewById(R.id.Red);
+        seekbargreen = findViewById(R.id.Green);
+        seekbarblue = findViewById(R.id.Blue);
 
+        textred = findViewById(R.id.textred);
+        textgreen = findViewById(R.id.textgreen);
+        textblue = findViewById(R.id.textblue);
 
-    protected void initViews() {
-        redSeekBar = findViewById(R.id.Red);
-        greenSeekBar = findViewById(R.id.Green);
-        blueSeekBar = findViewById(R.id.Blue);
-        colorDisplay = findViewById(R.id.colorDisplay);
-        redValueText = findViewById(R.id.redValue);
-        greenValueText = findViewById(R.id.greenValue);
-        blueValueText = findViewById(R.id.blueValue);
-        updateColor();
-
-    }
-
-
-    protected void initListners() {
-        SeekBar.OnSeekBarChangeListener listener = new SeekBar.OnSeekBarChangeListener() {
+        SeekBar.OnSeekBarChangeListener colorchanger = new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                updateColor();
+                updateBackGround();
+
+                if (seekBar == seekbarred) {
+                    textred.setText(String.valueOf(progress));
+                } else if (seekBar == seekbargreen){
+                    textgreen.setText(String.valueOf(progress));
+                } else if (seekBar == seekbarblue){
+                    textblue.setText(String.valueOf(progress));
+                }
             }
 
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
+
             }
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+
             }
+
         };
-
-        redSeekBar.setOnSeekBarChangeListener(listener);
-        greenSeekBar.setOnSeekBarChangeListener(listener);
-        blueSeekBar.setOnSeekBarChangeListener(listener);
+        seekbarred.setOnSeekBarChangeListener(colorchanger);
+        seekbargreen.setOnSeekBarChangeListener(colorchanger);
+        seekbarblue.setOnSeekBarChangeListener(colorchanger);
     }
 
+    private void updateBackGround() {
+        int red = seekbarred.getProgress();
+        int green = seekbargreen.getProgress();
+        int blue = seekbarblue.getProgress();
 
-    private void updateColor() {
-        int r = redSeekBar.getProgress();
-        int g = greenSeekBar.getProgress();
-        int b = blueSeekBar.getProgress();
-        int color = Color.rgb(r, g, b);
-        colorDisplay.setBackgroundColor(color);
-
-        redValueText.setText(String.valueOf(r));
-        greenValueText.setText(String.valueOf(g));
-        blueValueText.setText(String.valueOf(b));
-    }
+        int color = Color.rgb(red, green, blue);
+        backgroundlayout.setBackgroundColor(color);
+        //    backgroundlayout.setBackgroundColor(color);
 }
-
+}
